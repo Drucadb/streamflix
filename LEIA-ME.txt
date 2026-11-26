@@ -1,0 +1,113 @@
+STREAMFLIX - COMO USAR NO SEU PC
+================================
+
+OPCAO 1 (mais facil)
+  Clique duas vezes em index.html (use Chrome ou Edge).
+
+OPCAO 2 (recomendada, toca mais canais)
+  1. Instale o Python em python.org (marque "Add Python to PATH").
+  2. Clique duas vezes em iniciar.bat.
+  3. O site abre em http://localhost:8000. Deixe a janela preta aberta.
+  O servidor local ajuda a tocar canais que o navegador bloquearia sozinho.
+
+COMO COLOCAR O SEU CONTEUDO
+  - O site comeca vazio: nao ha filmes de exemplo.
+  - Importar M3U: botao "Importar M3U". Escolha o arquivo .m3u do PC,
+    cole o link ou cole o texto da lista.
+    Itens com "adulto/xxx/18+" no nome ou grupo vao para a aba 18+.
+  - + Conteudo: cadastre 1 canal, filme ou serie com link (.m3u8/.mp4),
+    uma capa (foto) e a classificacao. Voce tambem pode escolher um
+    video do seu computador (mp4 funciona melhor).
+  - Categorias: ao importar ou adicionar voce escolhe a categoria; depois use
+    Conta > Seu conteudo > Gerenciar categorias (renomear/juntar/excluir)
+    ou o botao Editar dentro de cada titulo.
+  - Capas automaticas: o site captura um quadro do inicio de cada video sem
+    capa (em segundo plano). Para videos do seu PC funciona sempre; para links
+    (.mp4/.m3u8) abra pelo iniciar.bat. Tambem em Conta > Seu conteudo.
+  - Testar links: cole links .m3u8 e veja quais funcionam.
+  - Dentro de cada titulo: Trocar capa e Excluir (so dos seus itens).
+  - Conta > Ocultar titulos de exemplo: deixa so o seu conteudo.
+
+PERFIS
+  - Ate 5 perfis. Toque no icone para escolher um desenho ou enviar sua foto.
+  - Perfil infantil e bloqueio por chave de 4 numeros, como na Netflix.
+  - A aba 18+ pede confirmacao de idade e a chave de acesso da conta.
+
+CONTA (menu do avatar > Conta)
+  Assinatura e plano (valores de exemplo, sem cobranca real), perfis e
+  controle parental, chave de acesso, aparencia (escuro/claro), historico,
+  dispositivos e backup. O perfil infantil nao acessa a Conta.
+
+IMPORTANTE
+  - Tudo fica salvo no navegador deste computador (nao vai para a internet).
+    Se limpar os dados do navegador, perde perfis e itens.
+  - Use so conteudo que voce tem direito de assistir.
+  - A internet e necessaria para o player (biblioteca hls.js) e para os canais.
+  - Videos .mkv/.avi quase nunca tocam no navegador; prefira .mp4.
+
+
+PACOTE PRO
+  - Modo TV: use o botao no canto inferior direito; a preferencia fica salva.
+  - Conta > Metadados e capas: opcionalmente informe uma chave TMDB para buscar
+    poster, banner e descricao de filmes e series. A chave fica somente neste navegador.
+  - O conteudo cadastrado fica global no navegador e funciona em todos os perfis.
+  - Em telas grandes, o modo TV aumenta cards e controles; no celular o layout se adapta.
+  - Use apenas APIs e conteudo para os quais voce tenha autorizacao.
+
+
+CAPAS M3U
+  O site usa automaticamente o atributo tvg-logo do #EXTINF da sua lista.
+  Aceita tvg-logo com aspas simples ou duplas e URLs https:// ou //.
+  Se a lista nao tiver tvg-logo, use Trocar capa ou Capturar capa.
+
+
+VERCEL
+  1. Instale Node.js e Vercel CLI ou envie esta pasta para um repositorio GitHub.
+  2. No painel da Vercel, importe o projeto. Framework: Other.
+  3. Deploy. O index.html fica na raiz e api/ contem o proxy HLS/capas.
+  4. O site funciona sem iniciar.bat; o servidor Python continua disponivel para uso local.
+  5. Use apenas streams e imagens que voce tem permissao para utilizar.
+
+
+CONFIGURAR M3U NA TV
+  Na televisão, abra o StreamFlix e entre em Importar M3U.
+  Cole no campo o link HTTPS direto da sua lista e toque em Importar.
+  Não é necessário baixar o arquivo na TV. O site baixa a lista pelo proxy da Vercel.
+  O endereço precisa ser um link direto para a lista e o servidor precisa permitir acesso.
+  Se o link pedir login, use a URL completa fornecida pelo seu provedor.
+  A interface detecta automaticamente PC, celular ou tela grande; não há botão extra de modo.
+
+
+ARQUIVO M3U PARA TV (SEM LINK)
+  1. No PC, abra esta pasta do projeto.
+  2. Substitua o arquivo lista.m3u pelo seu arquivo .m3u.
+  3. Mantenha exatamente o nome lista.m3u.
+  4. Publique/republique a pasta na Vercel.
+  5. Na TV, abra o site normalmente: a lista é carregada automaticamente.
+  Não é necessário baixar arquivo, digitar URL ou configurar a lista na TV.
+  O conteúdo do arquivo ficará acessível pelo site publicado; use apenas uma lista que você tenha direito de utilizar.
+
+
+LISTA GRANDE
+  O GitHub pelo navegador bloqueia arquivos individuais acima de 25 MiB.
+  Para uma lista menor que 100 MB, coloque lista.m3u na pasta e execute publicar_vercel.bat.
+  Para listas maiores, arraste seu arquivo .m3u sobre dividir_m3u.bat (ou execute: python dividir_m3u.py sua_lista.m3u).
+  O script cria lista-001.m3u, lista-002.m3u e lista-manifest.json.
+  Publique esses arquivos pela Vercel CLI usando publicar_vercel.bat. A TV carrega e junta as partes automaticamente.
+  Não use o upload do GitHub para a lista grande e não digite link na TV.
+
+
+CLOUDFLARE / LIMITE DE 25 MiB
+  Nunca envie a lista.m3u original se ela tiver mais de 25 MiB.
+  Coloque o arquivo grande na pasta do projeto e arraste-o sobre dividir_m3u.bat.
+  O programa cria as partes menores dentro da pasta do site.
+  Antes do upload, remova ou mova o arquivo original grande para fora da pasta.
+  Envie apenas os arquivos lista-001.m3u, lista-002.m3u..., lista-manifest.json e os arquivos do site.
+  A página carrega todas as partes automaticamente na TV.
+
+
+SE APARECER “PERMISSION DENIED: .”
+  Isso acontece quando o .bat foi aberto com duplo clique e nenhum arquivo foi passado.
+  Use a versão corrigida: dê duplo clique em dividir_m3u.bat e cole o caminho completo da M3U quando ele perguntar.
+  Exemplo: C:\Users\Administrator\Desktop\minha_lista.m3u
+  Também pode arrastar o arquivo .m3u diretamente em cima de dividir_m3u.bat.
